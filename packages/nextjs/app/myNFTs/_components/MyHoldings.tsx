@@ -40,12 +40,12 @@ export const MyHoldings = () => {
       const totalBalance = parseInt(myTotalBalance.toString());
       for (let tokenIndex = 0; tokenIndex < totalBalance; tokenIndex++) {
         try {
-          const tokenId = await yourCollectibleContract.read.tokenOfOwnerByIndex([
+          const tokenId = (await yourCollectibleContract.read.tokenOfOwnerByIndex([
             connectedAddress,
             BigInt(tokenIndex),
-          ]);
+          ])) as number;
 
-          const tokenURI = await yourCollectibleContract.read.tokenURI([tokenId]);
+          const tokenURI = (await yourCollectibleContract.read.tokenURI([tokenId])) as string;
 
           const ipfsHash = tokenURI.replace("https://ipfs.io/ipfs/", "");
 
